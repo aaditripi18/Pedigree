@@ -343,11 +343,12 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def push() -> str:
+def push(dataset: str = DATASET) -> str:
+    """Upload the committed code to a code dataset (a job's `code`, else the shared one)."""
     if git("status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results"):
         sys.exit("commit your changes first: Kaggle runs only committed code")
     sha = git("rev-parse", "--short", "HEAD")
-    ds = f"{USER}/{DATASET}"
+    ds = f"{USER}/{dataset}"
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         archive = d / f"pedigree-{sha}.zip"
@@ -356,7 +357,7 @@ def push() -> str:
         with zipfile.ZipFile(archive, "a") as z:
             z.writestr("Pedigree/COMMIT", sha + "\n")
         (d / "dataset-metadata.json").write_text(json.dumps(
-            {"title": DATASET, "id": ds, "licenses": [{"name": "other"}]}), encoding="utf-8")
+            {"title": dataset, "id": ds, "licenses": [{"name": "other"}]}), encoding="utf-8")
         if kaggle("datasets", "status", ds, check=False).returncode == 0:
             kaggle("datasets", "version", "-p", str(d), "-m", f"code {sha}")
         else:
@@ -385,7 +386,7 @@ def notebook_source(job: str, sha: str) -> str:
 
 def run(job: str, sha: str | None = None) -> None:
     spec = JOBS[job]
-    sha = sha or push()
+    sha = sha or push(spec.get("code", DATASET))
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / "run.py").write_text(notebook_source(job, sha), encoding="utf-8")
@@ -393,7 +394,7 @@ def run(job: str, sha: str | None = None) -> None:
             "id": f"{USER}/{spec['kernel']}", "title": spec["kernel"], "code_file": "run.py",
             "language": "python", "kernel_type": "script", "is_private": True,
             "enable_gpu": spec["gpu"], "enable_tpu": False, "enable_internet": True,
-            "dataset_sources": [f"{USER}/{DATASET}", *(f"{USER}/{x}" for x in spec.get("datasets", []))],
+            "dataset_sources": [f"{USER}/{spec.get('code', DATASET)}", *(f"{USER}/{x}" for x in spec.get("datasets", []))],
             "competition_sources": [],
             "kernel_sources": [ref(s) for s in spec["sources"]]}), encoding="utf-8")
         print(kaggle("kernels", "push", "-p", str(d)).stdout.strip())
@@ -627,7 +628,7 @@ def kit(job: str, sha: str | None = None) -> Path:
         "id": f"{owner}/{spec['kernel']}", "title": spec["kernel"], "code_file": "run.py",
         "language": "python", "kernel_type": "script", "is_private": True,
         "enable_gpu": spec["gpu"], "enable_tpu": False, "enable_internet": True,
-        "dataset_sources": [f"{USER}/{DATASET}"], "competition_sources": [],
+        "dataset_sources": [f"{USER}/{spec.get('code', DATASET)}"], "competition_sources": [],
         "kernel_sources": [ref(s) for s in spec["sources"]]}, indent=1), encoding="utf-8")
     print(f"{job}: {d}")
     return d
@@ -644,3 +645,21 @@ if __name__ == "__main__":
     else:
         for j in sys.argv[2:]:
             {"run": run, "status": status, "pull": pull, "kit": kit}[cmd](j)
+# H16d (PLAN.md amendment 2026-11-28): H16c for the vision transformer, at its pilot's setting; one seed
+# (both students, ~6.4 GPU h) per session. Its code goes to a dataset of its own, so the shared one stays
+# on the commit friends' kits of this week name. Dev batch (100-102) on the project account first.
+H16D_CODE = "pedigree-code-h16d"
+for _s in range(100, 111):
+    JOBS[f"h16d-vision_transformer-s{_s}"] = _job(
+        f"pedigree-h16d-vit-s{_s}", [["-m", "experiments.distill", "vision_transformer", "h16d"]], gpu=True,
+        sources=list(JOBS["distill-vision_transformer"]["sources"]),
+        env={**JOBS["distill-vision_transformer"]["env"], **H16C, "PEDIGREE_SEEDS": str(_s)})
+    JOBS[f"h16d-vision_transformer-s{_s}"]["code"] = H16D_CODE
+    GPU_HOURS[f"h16d-vision_transformer-s{_s}"] = 6.4
+for _name, _seeds, _exp in (("e5e-h16d-dev", range(100, 103), "E5e-h16d-dev"), ("e5e-h16d", range(100, 111), "E5e-h16d")):
+    JOBS[_name] = _job(f"pedigree-{_name}", [["-m", "experiments.e5_behaviour", "vision_transformer", "h16d"]],
+                       gpu=False, sources=list(JOBS["distill-vision_transformer"]["sources"])
+                       + [f"h16d-vision_transformer-s{x}" for x in _seeds],
+                       env={"PEDIGREE_TEACHERS": "merge:derivatives", "PEDIGREE_STUDENTS": "merge:students",
+                            "PEDIGREE_EXPERIMENT": _exp, "PEDIGREE_E5_SEEDS": json.dumps({"h16d": list(_seeds)})})
+    JOBS[_name]["code"] = H16D_CODE

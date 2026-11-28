@@ -38,7 +38,7 @@ WARMUP = int(os.environ.get("PEDIGREE_WARMUP", "0"))
 # H16c dev pilot (2026-11-23): gradient-norm clipping; 0 keeps every earlier run's training unchanged
 CLIP = float(os.environ.get("PEDIGREE_CLIP", "0"))
 # a batch of students that is not a split of its own trains against that split's teacher
-TEACHER_SPLIT = {"h16b": "fresh", "h16c": "fresh"}
+TEACHER_SPLIT = {"h16b": "fresh", "h16c": "fresh", "h16d": "fresh"}
 # one kind of student per session (H16c: a distilled text-encoder student is ~6 GPU h at batch 32)
 KINDS = tuple(os.environ.get("PEDIGREE_KINDS", "distill,indep").split(","))
 

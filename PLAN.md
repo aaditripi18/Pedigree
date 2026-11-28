@@ -1472,3 +1472,30 @@ seed 90, under four settings (H16b's; clipping with batch 32; rate 2e-4 with cli
 rate 1e-3 with clipping and batch 64), and scores each on E5's CIFAR-10 probes. A hypothesis for this
 family is pre-registered only if a setting shows independents rising toward the floor; otherwise the
 cause is recorded and H16b's vision-transformer result stands.
+
+**Vision-transformer pilot outcome (2026-11-28).** Seed 90, 5,000 steps, dev teacher (accuracy 0.969,
+floor 0.484), from `results/kaggle/h16c-vit-pilot/h16c_vit_pilot.jsonl`: H16b's setting 0.257;
+clipping with batch 32 0.373; rate 2e-4 with clipping and batch 32 **0.597**; rate 1e-3 with clipping
+and batch 64 0.269. As in the text-encoder pilot, clipping alone is not enough and the lower rate with
+the larger batch is what helps; here it clears the floor. The condition above is met, so a hypothesis
+for this family is pre-registered below.
+
+## Amendment 2026-11-28: H16d, the vision-transformer test at the pilot's setting, before any of its data
+
+H16b's verdict stands as recorded; the pilot above is design data and its student is not scored again.
+
+**H16d** is H16c for the vision transformer: H16b's fresh teacher (the fresh split's fine-tuned ViT),
+half-depth students from a random initialisation, distilled and independent, E5's CIFAR-10 probes,
+the same statistic (dark-knowledge divergence), competence floor (independents at >= 50% of the
+teacher's accuracy) and rule (r* from the dev batch against its other independents, then the fresh
+suspects against the fresh references). Changed from H16b, as the pilot chose: rate 2e-4 with 1,000
+linear warm-up steps then cosine decay, gradient-norm clipping at 1.0 and batch 32, for H16b's 20,000
+steps. New seeds, none used before: **dev batch** 100-102; **fresh suspects** 103-107 and
+**references** 108-110. Each seed's two students are trained in one session (about 6.4 GPU hours,
+from the pilot's time per step and H16b's distilled-to-independent ratio).
+
+- **Dev gate.** The dev batch is trained and scored first (`E5e-h16d-dev`). If any dev independent
+  misses the floor, H16d is **not decidable** and the fresh batch is not trained.
+- **H16d** Otherwise, on the fresh suspects, drop > r*_d gives TPR >= 90% and FPR <= 5%, with every
+  independent of both batches at or above the floor (a fresh independent under it makes H16d not
+  decidable).
