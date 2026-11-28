@@ -638,17 +638,6 @@ def kit(job: str, sha: str | None = None) -> Path:
     return d
 
 
-if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "push":
-        push()
-    elif cmd == "kits":                      # every assigned GPU job, at the committed code
-        for _jobs in GPU_ASSIGN.values():
-            for j in _jobs:
-                kit(j)
-    else:
-        for j in sys.argv[2:]:
-            {"run": run, "status": status, "pull": pull, "kit": kit}[cmd](j)
 # H16d (PLAN.md amendment 2026-11-28): H16c for the vision transformer, at its pilot's setting; one seed
 # (both students, ~6.4 GPU h) per session. Its code goes to a dataset of its own, so the shared one stays
 # on the commit friends' kits of this week name. Dev batch (100-102) on the project account first.
@@ -667,3 +656,15 @@ for _name, _seeds, _exp in (("e5e-h16d-dev", range(100, 103), "E5e-h16d-dev"), (
                        env={"PEDIGREE_TEACHERS": "merge:derivatives", "PEDIGREE_STUDENTS": "merge:students",
                             "PEDIGREE_EXPERIMENT": _exp, "PEDIGREE_E5_SEEDS": json.dumps({"h16d": list(_seeds)})})
     JOBS[_name]["code"] = H16D_CODE
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "push":
+        push()
+    elif cmd == "kits":                      # every assigned GPU job, at the committed code
+        for _jobs in GPU_ASSIGN.values():
+            for j in _jobs:
+                kit(j)
+    else:
+        for j in sys.argv[2:]:
+            {"run": run, "status": status, "pull": pull, "kit": kit}[cmd](j)

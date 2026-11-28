@@ -33,3 +33,21 @@ def test_commands_name_real_modules_and_bases():
                 assert cmd[2] in families and cmd[3] in families[cmd[2]]
         for s in spec["sources"]:
             assert s in JOBS
+
+
+def test_every_job_is_defined_before_the_command_line_runs():
+    """The CLI dispatches at `if __name__ == "__main__":`; a job added below it exists on import but not
+    on the command line (2026-11-28: `status` on the H16d jobs raised KeyError)."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    from scripts import kaggle_run
+    root = Path(kaggle_run.__file__).resolve().parent.parent
+    code = ("import runpy, sys; sys.argv = ['kaggle_run', 'noop']\n"
+            "g = runpy.run_path('scripts/kaggle_run.py', run_name='not_main')\n"
+            "print(len(g['JOBS']))")
+    n = int(subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, check=True).stdout)
+    src = (root / "scripts" / "kaggle_run.py").read_text(encoding="utf-8")
+    after_main = src.split('\nif __name__ == "__main__":', 1)[1]
+    assert "JOBS[" not in after_main and "GPU_ASSIGN[" not in after_main
+    assert n == len(kaggle_run.JOBS)
