@@ -588,6 +588,12 @@ JOBS["h16c-vit-pilot"] = _job("pedigree-h16c-vit-pilot",
 GPU_ASSIGN["rohajraj"] += ["h16c-vit-pilot", "h16c-text_encoder-s70-i", "h16c-text_encoder-s70-d"]
 GPU_ASSIGN["alien5060707"] += ["h16c-text_encoder-s71-i", "h16c-text_encoder-s71-d"]
 GPU_ASSIGN["moinuddinhasan8"] += ["h16c-text_encoder-s72-i", "h16c-text_encoder-s72-d"]
+# 2026-11-28 (quotas reset): H24 speech after each friend's H16c jobs, one seed (both students) each, and
+# two seeds for alubalub, who has no H16c job; s50-d and s56-s60 wait for next week's quotas
+GPU_ASSIGN["rohajraj"] += ["h24-speech-s51-i", "h24-speech-s51-d"]
+GPU_ASSIGN["alien5060707"] += ["h24-speech-s52-i", "h24-speech-s52-d"]
+GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-s53-i", "h24-speech-s53-d"]
+GPU_ASSIGN["alubalub"] += ["h24-speech-s54-i", "h24-speech-s54-d", "h24-speech-s55-i", "h24-speech-s55-d"]
 # estimated GPU hours per job, from the measured 2,000-step runs (x10 for 20,000 steps)
 GPU_HOURS = {**{f"h16b-text_encoder-s{x}": 2.6 for x in range(30, 41)},
              "h16b-vision_transformer-dev": 2.1, "h16b-vision_transformer-fresh-a": 2.1,
