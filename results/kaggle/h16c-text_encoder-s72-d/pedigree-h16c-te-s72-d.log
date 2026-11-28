@@ -1,0 +1,25 @@
+[{"stream_name":"stdout","time":188.659240811,"data":"code 212d9ba\n"}
+,{"stream_name":"stdout","time":238.241862683,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":241.625558002,"data":"PEDIGREE_DERIVATIVES = /kaggle/working/students\n"}
+,{"stream_name":"stdout","time":241.625590971,"data":"PEDIGREE_STEPS = 20000\n"}
+,{"stream_name":"stdout","time":241.625597295,"data":"PEDIGREE_LR = 2e-4\n"}
+,{"stream_name":"stdout","time":241.625601855,"data":"PEDIGREE_WARMUP = 1000\n"}
+,{"stream_name":"stdout","time":241.625609504,"data":"PEDIGREE_CLIP = 1.0\n"}
+,{"stream_name":"stdout","time":241.625614388,"data":"PEDIGREE_BATCH = 32\n"}
+,{"stream_name":"stdout","time":241.625637502,"data":"PEDIGREE_SEEDS = 72\n"}
+,{"stream_name":"stdout","time":241.625648596,"data":"PEDIGREE_KINDS = distill\n"}
+,{"stream_name":"stderr","time":246.903127097,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":254.531875999,"data":"\rLoading weights:   0%|          | 0/202 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 202/202 [00:00\u003c00:00, 2695.84it/s]\n"}
+,{"stream_name":"stderr","time":261.235234296,"data":"/kaggle/working/Pedigree/experiments/distill.py:158: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":261.235268628,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":261.235274269,"data":"  losses.append(round(float(loss), 4))\n"}
+,{"stream_name":"stdout","time":21578.871791614,"data":"text_encoder/h16c/distill_s72: loss 17.2856 -\u003e 3.1919, 21335 s\n"}
+,{"stream_name":"stdout","time":21580.162969714,"data":"exit 0 -m experiments.distill text_encoder h16c\n"}
+,{"stream_name":"stdout","time":21580.214140218,"data":"0 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":21582.257554721,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21582.257608254,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21582.458433766,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21582.458458764,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21583.246818361,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21584.220230226,"data":"[NbConvertApp] Writing 293022 bytes to __results__.html\n"}
+]

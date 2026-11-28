@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":89.345268141,"data":"code 212d9ba\n"}
+,{"stream_name":"stdout","time":166.950745428,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":173.231302201,"data":"PEDIGREE_DERIVATIVES = /kaggle/working/students\n"}
+,{"stream_name":"stdout","time":195.855179721,"data":"PEDIGREE_TEACHERS = /tmp/merged-derivatives\n"}
+,{"stream_name":"stderr","time":201.527542449,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":280.514843523,"data":"/kaggle/working/Pedigree/experiments/finetune.py:125: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":280.514885014,"data":"  return (torch.from_numpy(np.asarray(img)).permute(2, 0, 1).float() / 255 - m) / s\n"}
+,{"stream_name":"stderr","time":289.779132428,"data":"/kaggle/working/Pedigree/experiments/distill.py:158: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":289.779170503,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":289.779176423,"data":"  losses.append(round(float(loss), 4))\n"}
+,{"stream_name":"stdout","time":1039.624699604,"data":"h16b accuracy 0.257 teacher 0.969 agreement 0.256 loss 2.6712 -\u003e 2.076 842 s\n"}
+,{"stream_name":"stdout","time":3785.725553265,"data":"clip_b32 accuracy 0.373 teacher 0.969 agreement 0.372 loss 2.4908 -\u003e 1.767 2746 s\n"}
+,{"stream_name":"stdout","time":6536.118620985,"data":"lr2e-4_clip_b32 accuracy 0.597 teacher 0.969 agreement 0.593 loss 2.4908 -\u003e 0.8617 2750 s\n"}
+,{"stream_name":"stdout","time":11925.397640453,"data":"lr1e-3_clip_b64 accuracy 0.269 teacher 0.969 agreement 0.272 loss 2.6567 -\u003e 1.9144 5389 s\n"}
+,{"stream_name":"stdout","time":11930.644453697,"data":"exit 0 -m experiments.h16c_pilot --family vision_transformer --out /kaggle/working/h16c_vit_pilot.jsonl\n"}
+,{"stream_name":"stdout","time":11930.697814084,"data":"0 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":11933.375960168,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11933.375995638,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11933.783267674,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11933.783295694,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11934.748169939,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11936.184895808,"data":"[NbConvertApp] Writing 292469 bytes to __results__.html\n"}
+]
