@@ -595,6 +595,10 @@ GPU_ASSIGN["rohajraj"] += ["h24-speech-s51-i", "h24-speech-s51-d"]
 GPU_ASSIGN["alien5060707"] += ["h24-speech-s52-i", "h24-speech-s52-d"]
 GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-s53-i", "h24-speech-s53-d"]
 GPU_ASSIGN["alubalub"] += ["h24-speech-s54-i", "h24-speech-s54-d", "h24-speech-s55-i", "h24-speech-s55-d"]
+# moinuddinhasan8 skipped re-running s72 (already done 2026-11-25), so ~18 h of this week's quota is free
+GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-s56-i", "h24-speech-s56-d"]
+# alien5060707 has ~8.7 h left after the jobs above (30 h quota), room for one independent
+GPU_ASSIGN["alien5060707"] += ["h24-speech-s57-i"]
 # estimated GPU hours per job, from the measured 2,000-step runs (x10 for 20,000 steps)
 GPU_HOURS = {**{f"h16b-text_encoder-s{x}": 2.6 for x in range(30, 41)},
              "h16b-vision_transformer-dev": 2.1, "h16b-vision_transformer-fresh-a": 2.1,
