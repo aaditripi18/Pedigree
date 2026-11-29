@@ -639,7 +639,7 @@ def kit(job: str, sha: str | None = None) -> Path:
 
 
 # H16d (PLAN.md amendment 2026-11-28): H16c for the vision transformer, at its pilot's setting; one seed
-# (both students, ~6.4 GPU h) per session. Its code goes to a dataset of its own, so the shared one stays
+# (both students, ~2.4 GPU h measured on s100) per session. Its code goes to a dataset of its own, so the shared one stays
 # on the commit friends' kits of this week name. Dev batch (100-102) on the project account first.
 H16D_CODE = "pedigree-code-h16d"
 for _s in range(100, 111):
@@ -648,7 +648,7 @@ for _s in range(100, 111):
         sources=list(JOBS["distill-vision_transformer"]["sources"]),
         env={**JOBS["distill-vision_transformer"]["env"], **H16C, "PEDIGREE_SEEDS": str(_s)})
     JOBS[f"h16d-vision_transformer-s{_s}"]["code"] = H16D_CODE
-    GPU_HOURS[f"h16d-vision_transformer-s{_s}"] = 6.4
+    GPU_HOURS[f"h16d-vision_transformer-s{_s}"] = 2.4   # measured: s100 took 5,352 + 3,280 s
 for _name, _seeds, _exp in (("e5e-h16d-dev", range(100, 103), "E5e-h16d-dev"), ("e5e-h16d", range(100, 111), "E5e-h16d")):
     JOBS[_name] = _job(f"pedigree-{_name}", [["-m", "experiments.e5_behaviour", "vision_transformer", "h16d"]],
                        gpu=False, sources=list(JOBS["distill-vision_transformer"]["sources"])
