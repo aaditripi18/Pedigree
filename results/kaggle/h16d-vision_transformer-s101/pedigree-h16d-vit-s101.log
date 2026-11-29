@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":125.927118796,"data":"code 2a59903\n"}
+,{"stream_name":"stdout","time":203.321128541,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":209.812906254,"data":"PEDIGREE_DERIVATIVES = /kaggle/working/students\n"}
+,{"stream_name":"stdout","time":269.172271804,"data":"PEDIGREE_TEACHERS = /tmp/merged-derivatives\n"}
+,{"stream_name":"stdout","time":269.172312683,"data":"PEDIGREE_STEPS = 20000\n"}
+,{"stream_name":"stdout","time":269.172317985,"data":"PEDIGREE_LR = 2e-4\n"}
+,{"stream_name":"stdout","time":269.172322208,"data":"PEDIGREE_WARMUP = 1000\n"}
+,{"stream_name":"stdout","time":269.172326756,"data":"PEDIGREE_CLIP = 1.0\n"}
+,{"stream_name":"stdout","time":269.172332553,"data":"PEDIGREE_BATCH = 32\n"}
+,{"stream_name":"stdout","time":269.172336646,"data":"PEDIGREE_SEEDS = 101\n"}
+,{"stream_name":"stderr","time":274.621913271,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":290.655425552,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":291.220693774,"data":"/kaggle/working/Pedigree/experiments/finetune.py:125: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":291.220722975,"data":"  return (torch.from_numpy(np.asarray(img)).permute(2, 0, 1).float() / 255 - m) / s\n"}
+,{"stream_name":"stderr","time":300.875521376,"data":"/kaggle/working/Pedigree/experiments/distill.py:158: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":300.875555414,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":300.875562141,"data":"  losses.append(round(float(loss), 4))\n"}
+,{"stream_name":"stdout","time":6756.237903714,"data":"vision_transformer/h16d/distill_s101: loss 6.9616 -\u003e 1.488, 6485 s\n"}
+,{"stream_name":"stderr","time":6756.345779848,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":6757.426332283,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":10600.462087459,"data":"vision_transformer/h16d/indep_s101: loss 2.426 -\u003e 0.4571, 3844 s\n"}
+,{"stream_name":"stdout","time":10605.444701697,"data":"exit 0 -m experiments.distill vision_transformer h16d\n"}
+,{"stream_name":"stdout","time":10605.49692725,"data":"0 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":10608.059531554,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10608.059572146,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10608.461187514,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10608.461224272,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10609.353643104,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10610.801553236,"data":"[NbConvertApp] Writing 293047 bytes to __results__.html\n"}
+]
