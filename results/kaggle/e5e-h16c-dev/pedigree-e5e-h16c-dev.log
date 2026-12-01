@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":63.457924618,"data":"code 212d9ba\n"}
+,{"stream_name":"stdout","time":116.897724652,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":120.903460263,"data":"PEDIGREE_TEACHERS = /kaggle/input/pedigree-ft-text-encoder/derivatives\n"}
+,{"stream_name":"stdout","time":152.728833717,"data":"PEDIGREE_STUDENTS = /tmp/merged-students\n"}
+,{"stream_name":"stdout","time":152.728872447,"data":"PEDIGREE_EXPERIMENT = E5e-h16c-dev\n"}
+,{"stream_name":"stdout","time":152.728878238,"data":"PEDIGREE_E5_SEEDS = {\"h16c\": [70, 71, 72]}\n"}
+,{"stream_name":"stderr","time":158.049474521,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":165.449329487,"data":"\rLoading weights:   0%|          | 0/202 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 202/202 [00:00\u003c00:00, 2781.85it/s]\n"}
+,{"stream_name":"stdout","time":287.644153159,"data":"  distill_s70                                   agree 0.363  js 0.4636  cka 0.847  err_agree 0.207  dark_js 0.5133\n"}
+,{"stream_name":"stdout","time":403.533028824,"data":"  indep_s70                                     agree 0.293  js 0.5915  cka 0.784  err_agree 0.097  dark_js 0.6666\n"}
+,{"stream_name":"stdout","time":518.128274205,"data":"  distill_s71                                   agree 0.396  js 0.4329  cka 0.858  err_agree 0.226  dark_js 0.4886\n"}
+,{"stream_name":"stdout","time":655.554876131,"data":"  indep_s71                                     agree 0.296  js 0.5930  cka 0.773  err_agree 0.106  dark_js 0.6677\n"}
+,{"stream_name":"stdout","time":776.372472472,"data":"  distill_s72                                   agree 0.399  js 0.4290  cka 0.859  err_agree 0.228  dark_js 0.4859\n"}
+,{"stream_name":"stdout","time":915.594856547,"data":"  indep_s72                                     agree 0.292  js 0.5944  cka 0.785  err_agree 0.098  dark_js 0.6689\n"}
+,{"stream_name":"stdout","time":916.90678507,"data":"exit 0 -m experiments.e5_behaviour text_encoder h16c\n"}
+,{"stream_name":"stdout","time":916.964055536,"data":"6 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":919.275845633,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":919.275889569,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":919.525132244,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":919.525166432,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":920.367368846,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":921.476045193,"data":"[NbConvertApp] Writing 292576 bytes to __results__.html\n"}
+]
