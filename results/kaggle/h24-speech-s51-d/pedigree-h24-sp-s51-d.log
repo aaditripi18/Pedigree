@@ -1,0 +1,26 @@
+[{"stream_name":"stdout","time":79.015186744,"data":"code 212d9ba\n"}
+,{"stream_name":"stdout","time":157.477651106,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":163.789647372,"data":"PEDIGREE_DERIVATIVES = /kaggle/working/students\n"}
+,{"stream_name":"stdout","time":163.789689481,"data":"PEDIGREE_H24_KINDS = distill\n"}
+,{"stream_name":"stderr","time":171.118300783,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":175.745685178,"data":"\rLoading weights:   0%|          | 0/212 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 212/212 [00:00\u003c00:00, 2844.94it/s]\n"}
+,{"stream_name":"stderr","time":175.852149788,"data":"[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: facebook/wav2vec2-base-960h\n"}
+,{"stream_name":"stderr","time":175.852226227,"data":"Key                        | Status  | \n"}
+,{"stream_name":"stderr","time":175.852233759,"data":"---------------------------+---------+-\n"}
+,{"stream_name":"stderr","time":175.852239367,"data":"wav2vec2.masked_spec_embed | MISSING | \n"}
+,{"stream_name":"stderr","time":175.852243475,"data":"\n"}
+,{"stream_name":"stderr","time":175.852247928,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":175.852252659,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":245.820724884,"data":"/kaggle/working/Pedigree/experiments/h24.py:211: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":245.820777463,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":245.820782111,"data":"  losses.append(round(float(loss), 4))\n"}
+,{"stream_name":"stdout","time":23665.861248704,"data":"speech/h24/distill_s51: loss 13.2931 -\u003e 0.142, 23500 s\n"}
+,{"stream_name":"stdout","time":23671.013461629,"data":"exit 0 -m experiments.h24 train speech 51\n"}
+,{"stream_name":"stdout","time":23671.06485846,"data":"0 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":23673.612018073,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23673.612053068,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23674.017836131,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23674.017879422,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23674.932614986,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23676.347781145,"data":"[NbConvertApp] Writing 292350 bytes to __results__.html\n"}
+]
