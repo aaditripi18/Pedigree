@@ -1499,3 +1499,43 @@ from the pilot's time per step and H16b's distilled-to-independent ratio).
 - **H16d** Otherwise, on the fresh suspects, drop > r*_d gives TPR >= 90% and FPR <= 5%, with every
   independent of both batches at or above the floor (a fresh independent under it makes H16d not
   decidable).
+
+## Amendment 2026-12-01: H24's speech students, what is no longer trained, and a speech pilot, before any pilot data
+
+**What was known when this was written.** H24's U-Net half is scored (22 of 22 students, 2026-11-24)
+and its scores have been read. No speech student has been scored in the ledger. The training losses of
+six of the eleven independent speech students have been read (all at the registered setting, same
+library versions): seeds 54 and 56 fall from about 1,900-2,000 to about 75 (means of the first and last
+tenth of training), and seeds 50, 51, 53 and 55 stay at about 2,100-3,200 from the second tenth on. The
+distilled students read so far (51, 53-56) all learn.
+
+**Diagnosis (dev seeds 50 and 51 only; not a ledger result).** On the first 20 test-clean utterances
+both flat-loss independents output the CTC blank on every frame and transcribe nothing (character error
+rate 1.000; the teacher 0.007). The fresh seeds were not run. This shows what the two students do, not
+why some seeds escape it; the pilot below tests the learning rate.
+
+**H24: what stops, and what does not change.** H24's statement, statistic, floor, rule and threshold
+stand. Its floor admits a family only if every independent student passes, so once one recorded
+independent is under the floor, no further seed can bring that family back. Speech is therefore settled
+as out of H24 when the ledger (`E5e-h24`, the registered 200 utterances) holds a speech independent
+under the floor. The speech students already trained or running when this was written (50-i and both
+kinds of 51-56) are all scored, and the rest are not trained: 50-d, 58-60, 57-d, and 57-i unless it has
+already started (then it is kept but not scored, as it cannot change the outcome). H24 is then judged by
+its registered rule on the families that pass. If every scored speech independent passes instead, this
+stop does not apply and the remaining students are trained. This decision was made after the U-Net
+scores were read; it saves training that cannot change which families count, and changes no rule.
+
+**Speech pilot (design data; no hypothesis yet).** Independent half-depth speech students only, trained
+by the same code for 5,000 steps (1,000 warm-up, cosine decay, batch 8, gradient-norm clipping at 1.0,
+which H24 already used) with new seeds 90-92, at four rates: 5e-4 (H24's, the control), 2e-4, 1e-4 and
+5e-5. Every rate uses the same three seeds, so the same initialisations, and three because the failure
+differs by seed. `experiments/h24_pilot.py` scores each student on the first 200 utterances of
+LibriSpeech *validation* (dev-clean), never on H24's test-clean probes: 1 - character error rate, and
+the share of blank frames.
+
+- **Selection rule.** A rate other than the control qualifies if all three of its students score at
+  least 25% of the teacher's 1 - character error rate on the same utterances (half the floor, as
+  training is a quarter as long). Among qualifying rates, the one whose worst student scores highest is
+  chosen. Only then is a new speech hypothesis pre-registered, at that rate for 20,000 steps, with
+  seeds never used before and a dev gate as in H16c. If none qualifies, the cause and the pilot are
+  recorded and no speech hypothesis follows from it. Either way H24's result stands as recorded.

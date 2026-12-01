@@ -599,6 +599,24 @@ GPU_ASSIGN["alubalub"] += ["h24-speech-s54-i", "h24-speech-s54-d", "h24-speech-s
 GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-s56-i", "h24-speech-s56-d"]
 # alien5060707 has ~8.7 h left after the jobs above (30 h quota), room for one independent
 GPU_ASSIGN["alien5060707"] += ["h24-speech-s57-i"]
+# 2026-12-01 (PLAN.md amendment): the speech pilot, independents only, one learning rate per job (seeds
+# 90-92, ~3.8 GPU h), on quota left before the 2026-12-05 reset. Settings come from the environment
+# alone, so it runs on the code friends' kits already name (212d9ba).
+H24_PILOT_RATES = ("5e-4", "2e-4", "1e-4", "5e-5")
+for _r in H24_PILOT_RATES:
+    JOBS[f"h24-speech-pilot-{_r}"] = _job(
+        f"pedigree-h24-sp-pilot-{_r}", [["-m", "experiments.h24", "train", "speech", "90,91,92"]], gpu=True,
+        env={"PEDIGREE_DERIVATIVES": "/kaggle/working/students", "PEDIGREE_H24_KINDS": "indep",
+             "PEDIGREE_STEPS": "5000", "PEDIGREE_WARMUP": "1000", "PEDIGREE_LR": _r})
+GPU_ASSIGN["rohajraj"] += ["h24-speech-pilot-5e-4", "h24-speech-pilot-2e-4"]
+GPU_ASSIGN["alubalub"] += ["h24-speech-pilot-1e-4"]
+GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-pilot-5e-5"]
+# H24's speech scoring under the same amendment: every student trained or running on 2026-12-01 (50-i,
+# both kinds of 51-56); s50-d is recorded as not built. On CPU (200 utterances a student).
+JOBS["e5e-h24-speech"] = _job(
+    "pedigree-e5e-h24-sp", [["-m", "experiments.h24", "score", "speech", "50,51,52,53,54,55,56"]], gpu=False,
+    sources=["h24-speech-s50-i"] + [f"h24-speech-s{x}-{k}" for x in range(51, 57) for k in "di"],
+    env={"PEDIGREE_STUDENTS": "merge:students"})
 # estimated GPU hours per job, from the measured 2,000-step runs (x10 for 20,000 steps)
 GPU_HOURS = {**{f"h16b-text_encoder-s{x}": 2.6 for x in range(30, 41)},
              "h16b-vision_transformer-dev": 2.1, "h16b-vision_transformer-fresh-a": 2.1,
@@ -638,6 +656,7 @@ def kit(job: str, sha: str | None = None) -> Path:
     return d
 
 
+GPU_HOURS.update({f"h24-speech-pilot-{_r}": 3.8 for _r in H24_PILOT_RATES})
 # H16d (PLAN.md amendment 2026-11-28): H16c for the vision transformer, at its pilot's setting; one seed
 # (both students, ~2.4 GPU h measured on s100) per session. Its code goes to a dataset of its own, so the shared one stays
 # on the commit friends' kits of this week name. Dev batch (100-102) on the project account first.

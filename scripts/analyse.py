@@ -1168,8 +1168,14 @@ def h24(e5e_h24) -> dict:
           "TPR >= 90% at FPR <= 5% (families whose students learn the task).")
     base = {"id": "H24", "statement": st, "follows": "speech and diffusion had no behaviour test"}
     rows = [r for r in e5e_h24 if not r.get("error")]
-    if not rows or not all(any(_student(r) and _student(r)[1] == 60 for r in rows if r["family"] == f)
-                           for f in ("speech", "diffusion_unet")):
+    by_family = {f: [r for r in rows if r["family"] == f and _student(r)] for f in ("speech", "diffusion_unet")}
+
+    def settled(f):
+        # all seeds are in, or (speech only, PLAN.md amendment 2026-12-01) an independent is under the
+        # floor, which takes the family out whatever the remaining seeds do
+        return (any(_student(r)[1] == 60 for r in by_family[f])
+                or f == "speech" and any(_student(r)[0] == "indep" and not _floor(r) for r in by_family[f]))
+    if not all(settled(f) for f in by_family):
         return {**base, "verdict": "pending", "evidence": "students wait for GPU quota"}
     c = _calibrated(rows, "score", {50, 51, 52}, set(range(53, 58)), {58, 59, 60}, _floor)
     if not c["families"]:
