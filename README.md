@@ -78,8 +78,8 @@ judged once on fresh pairs.
 | H15 | Direction by D3 (dates across owners or > 30 days; names within one release; kurtosis last): >= 95% right, <= 10% undecided, fresh | **not supported** | right on 222/237 decided (93.7%), undecided 7/244; dates alone 226/240, kurtosis 22/118 |
 | H16 | Behaviour calibrated against reference students trained the same way: TPR >= 90% at FPR <= 5%, fresh | **supported** | dark-knowledge drop > 0.063 (dev): TPR 10/10, FPR 0/10 (text decoder, vision CNN) |
 | H16b | The same, with text-encoder and vision-transformer students trained 20,000 steps | **not decidable** | no family's independents reach the competence floor (text-encoder students all stop at one output; ViT independents 0.275-0.377 against a floor of 0.484) |
-| H16c | H16b's text-encoder test at the pilot's setting (rate 2e-4, clipping, batch 32), with a dev gate | pending | dev batch (seeds 70-72): seed 72 trained, 70-71 training on friends' GPU accounts |
-| H16d | H16b's vision-transformer test at its pilot's setting (rate 2e-4, clipping, batch 32), with a dev gate | pending | dev batch (seeds 100-102) training on the project's GPU account |
+| H16c | H16b's text-encoder test at the pilot's setting (rate 2e-4, clipping, batch 32), with a dev gate | pending | dev batch (seeds 70-72) trained, not scored yet |
+| H16d | H16b's vision-transformer test at its pilot's setting (rate 2e-4, clipping, batch 32), with a dev gate | pending | dev batch (seeds 100-102) trained, not scored yet |
 | H17a | Structural GGUF alignment (names ignored) agrees with name alignment on >= 98% of fresh pairs | **not supported** | 279/339 agree; 0 opposite verdicts, the other 60 aligned no tensor (Qwen 3.5-3.8 multimodal/MTP and clip GGUFs) |
 | H17b | Structural alignment makes >= 50% of E2's 32 declared GGUF pairs with no name match comparable | **not supported** | 15/32 comparable (all 15 related) |
 | H18 | Behaviour confirms >= 90% of the declared Hub pairs weights cannot compare (text models <= 14B) | **not judged** | 0 of 42 such pairs are in scope (not readable 18, not a text language model 13, over 14B 10, needs the repository's own code 1) |
@@ -88,7 +88,7 @@ judged once on fresh pairs.
 | H21 | After re-reading with readers for every publicly specified weight format (E2x), no E2 model is unreadable because of its format | **not supported** | 37 of 46 now read; 4 format failures (3 GGUF repositories with quantisations in subfolders, 1 pickle using `defaultdict`), all read by E2y |
 | H23a | Alignment v3 (names ignored) agrees with names on >= 98% of fresh pairs, opposite on none | **not supported** | 518/526 agree, 2 opposite (a depth-upscaled GGUF), 6 aligned too few |
 | H23b | Alignment v3 makes >= 80% of fresh declared pairs with no name match comparable | **not supported** | 73/145 |
-| H24 | Behaviour calibrated against reference students identifies distilled speech and diffusion students | pending | students training on friends' GPU accounts |
+| H24 | Behaviour calibrated against reference students identifies distilled speech and diffusion students | pending | U-Net students scored (22 of 22); speech students not scored yet (stop rule and pilot: PLAN.md, amendment 2026-12-01) |
 | H25a | Alignment v4 (names ignored) agrees with names on >= 98% of fresh pairs, opposite on none | **not supported** | 602/604 agree, 1 opposite (an ONNX `MatMul` weight stored transposed) |
 | H25b | Alignment v4 makes >= 80% of fresh declared pairs with no name match comparable | **not supported** | 67/99 |
 | H26a | v4 with (g)-(i), names ignored, agrees with names on >= 98% of fresh pairs, opposite on none | **not supported** | 598/599 agree, 1 opposite (a tie settled by set order; fixed by the tie-break) |
@@ -220,7 +220,12 @@ Each weakness found along the way was either fixed and re-tested on fresh data, 
   H16b's setting 0.257, clipping with batch 32 0.373, rate 2e-4 with clipping and batch 32 0.597, against
   a floor of 0.484. H16d (pre-registered 2026-11-28) trains new vision-transformer students at that
   setting for 20,000 steps, behind the same dev gate. H24 applies H16's method to speech and diffusion students, trained on friends' GPU
-  accounts.
+  accounts. Its U-Net students are scored. Among the six independent speech students whose training
+  losses were read first, four stay flat; the two of those that were checked (dev seeds 50 and 51, on
+  20 utterances, outside the ledger) output only the CTC blank. H24's rule is unchanged: speech counts
+  only if every independent student reaches the floor. The amendment of 2026-12-01 in PLAN.md says
+  when the remaining speech training stops, states that the U-Net scores had been read by then, and
+  registers a pilot of four learning rates on separate validation audio before any of its data.
 - **Behaviour above 2B parameters (H18).** Behaviour was to run on the declared pairs weights
   cannot compare (text models up to 14B sharing a tokenizer) once H16 was supported. After every
   re-read, 42 declared pairs remain that weights cannot compare, and none is in scope: 18 not
