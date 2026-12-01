@@ -612,6 +612,9 @@ for _r in H24_PILOT_RATES:
 GPU_ASSIGN["rohajraj"] += ["h24-speech-pilot-5e-4", "h24-speech-pilot-2e-4"]
 GPU_ASSIGN["alubalub"] += ["h24-speech-pilot-1e-4"]
 GPU_ASSIGN["moinuddinhasan8"] += ["h24-speech-pilot-5e-5"]
+# 2026-12-01: both dev gates passed. alien5060707 has ~10 GPU h left before the reset (s57-i was dropped):
+# one of H16c's final students; the others wait for the 2026-12-05 quotas
+GPU_ASSIGN["alien5060707"] += ["h16c-text_encoder-s73-d"]
 # H24's speech scoring under the same amendment: every student trained or running on 2026-12-01 (50-i,
 # both kinds of 51-56); s50-d is recorded as not built. On CPU (200 utterances a student).
 JOBS["e5e-h24-speech"] = _job(
@@ -629,8 +632,9 @@ GPU_HOURS = {**{f"h16b-text_encoder-s{x}": 2.6 for x in range(30, 41)},
              **{f"h24-speech-s{x}-i": 5.3 for x in range(50, 61)}, "h16c-pilot": 4.6,
              # H16c at batch 32, from the pilot (independent 2,660 s per 5,000 steps) and H16b's
              # distilled/independent ratio (~2.1); the ViT pilot from H16b's ViT runs
-             **{f"h16c-text_encoder-s{x}-i": 3.0 for x in range(70, 81)},
-             **{f"h16c-text_encoder-s{x}-d": 6.3 for x in range(70, 81)}, "h16c-vit-pilot": 1.5}
+             # measured on the dev batch (2026-12-01): 3.4-4.1 h and 4.9-5.9 h
+             **{f"h16c-text_encoder-s{x}-i": 4.1 for x in range(70, 81)},
+             **{f"h16c-text_encoder-s{x}-d": 5.9 for x in range(70, 81)}, "h16c-vit-pilot": 3.3}
 for _friend, _jobs in GPU_ASSIGN.items():
     for _j in _jobs:
         JOBS[_j]["owner"] = _friend

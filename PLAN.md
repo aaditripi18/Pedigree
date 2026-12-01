@@ -1539,3 +1539,11 @@ the share of blank frames.
   chosen. Only then is a new speech hypothesis pre-registered, at that rate for 20,000 steps, with
   seeds never used before and a dev gate as in H16c. If none qualifies, the cause and the pilot are
   recorded and no speech hypothesis follows from it. Either way H24's result stands as recorded.
+
+**Dev gates of H16c and H16d (recorded 2026-12-01, after scoring the dev batches and before any final
+student of either was scored).** Both pass: every dev independent is above its floor. H16c (seeds 70, 71
+and 72; `E5e-h16c-dev`): 0.331, 0.330, 0.329 against 0.266. H16d (seeds 100, 101 and 102; `E5e-h16d-dev`):
+0.711, 0.701, 0.702 against 0.483. Both batches were scored on a GPU instead of a CPU, because no CPU
+session was free; the scoring code is unchanged. The final batches (H16c seeds 73-80, H16d seeds
+103-110) are trained as registered, and each is scored only when all of its students are trained. Passing
+a gate is not a verdict. H16d seed 103 was already running when this was written.
