@@ -1578,14 +1578,52 @@
      "statement": "Text-encoder students trained at the pilot's setting (rate 2e-4, clipping, batch 32, 20,000 steps) learn the task, and the reference-calibrated rule from their dev batch identifies fresh distilled students: TPR >= 90% at FPR <= 5%.",
      "follows": "H16b",
      "verdict": "pending",
-     "evidence": "dev batch (seeds 70-72) waits for GPU quota"
+     "numbers": {
+      "dev_independents": [
+       [
+        70,
+        0.3311340206185567,
+        0.5319587628865979
+       ],
+       [
+        71,
+        0.3303092783505155,
+        0.5319587628865979
+       ],
+       [
+        72,
+        0.328659793814433,
+        0.5319587628865979
+       ]
+      ]
+     },
+     "evidence": "dev gate passed (seed 70 0.331 (floor 0.266); seed 71 0.330 (floor 0.266); seed 72 0.329 (floor 0.266)); the fresh batch (seeds 73-80) waits for GPU quota"
     },
     {
      "id": "H16d",
      "statement": "Vision-transformer students trained at the pilot's setting (rate 2e-4, clipping, batch 32, 20,000 steps) learn the task, and the reference-calibrated rule from their dev batch identifies fresh distilled students: TPR >= 90% at FPR <= 5%.",
      "follows": "H16b",
      "verdict": "pending",
-     "evidence": "dev batch (seeds 100-102) waits for GPU quota"
+     "numbers": {
+      "dev_independents": [
+       [
+        100,
+        0.711,
+        0.967
+       ],
+       [
+        101,
+        0.701,
+        0.967
+       ],
+       [
+        102,
+        0.702,
+        0.967
+       ]
+      ]
+     },
+     "evidence": "dev gate passed (seed 100 0.711 (floor 0.483); seed 101 0.701 (floor 0.483); seed 102 0.702 (floor 0.483)); the fresh batch (seeds 103-110) waits for GPU quota"
     },
     {
      "id": "H17a",
@@ -3998,14 +4036,52 @@
      "statement": "Text-encoder students trained at the pilot's setting (rate 2e-4, clipping, batch 32, 20,000 steps) learn the task, and the reference-calibrated rule from their dev batch identifies fresh distilled students: TPR >= 90% at FPR <= 5%.",
      "follows": "H16b",
      "verdict": "pending",
-     "evidence": "dev batch (seeds 70-72) waits for GPU quota"
+     "numbers": {
+      "dev_independents": [
+       [
+        70,
+        0.3311340206185567,
+        0.5319587628865979
+       ],
+       [
+        71,
+        0.3303092783505155,
+        0.5319587628865979
+       ],
+       [
+        72,
+        0.328659793814433,
+        0.5319587628865979
+       ]
+      ]
+     },
+     "evidence": "dev gate passed (seed 70 0.331 (floor 0.266); seed 71 0.330 (floor 0.266); seed 72 0.329 (floor 0.266)); the fresh batch (seeds 73-80) waits for GPU quota"
     },
     {
      "id": "H16d",
      "statement": "Vision-transformer students trained at the pilot's setting (rate 2e-4, clipping, batch 32, 20,000 steps) learn the task, and the reference-calibrated rule from their dev batch identifies fresh distilled students: TPR >= 90% at FPR <= 5%.",
      "follows": "H16b",
      "verdict": "pending",
-     "evidence": "dev batch (seeds 100-102) waits for GPU quota"
+     "numbers": {
+      "dev_independents": [
+       [
+        100,
+        0.711,
+        0.967
+       ],
+       [
+        101,
+        0.701,
+        0.967
+       ],
+       [
+        102,
+        0.702,
+        0.967
+       ]
+      ]
+     },
+     "evidence": "dev gate passed (seed 100 0.711 (floor 0.483); seed 101 0.701 (floor 0.483); seed 102 0.702 (floor 0.483)); the fresh batch (seeds 103-110) waits for GPU quota"
     },
     {
      "id": "H17a",
