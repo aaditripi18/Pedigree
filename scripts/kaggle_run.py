@@ -574,7 +574,8 @@ for _s in range(70, 81):
             env={**_te_env, **H16C, "PEDIGREE_SEEDS": str(_s), "PEDIGREE_KINDS": _k})
 _te_teach = [s for s in JOBS["e5-text_encoder"]["sources"] if not s.startswith("distill-")]
 for _name, _seeds, _exp in (("e5e-h16c-dev", range(70, 73), "E5e-h16c-dev"), ("e5e-h16c", range(70, 81), "E5e-h16c")):
-    JOBS[_name] = _job(f"pedigree-{_name}", [["-m", "experiments.e5_behaviour", "text_encoder", "h16c"]], gpu=False,
+    # 2026-12-01: H16c and H16d scoring on GPU (no CPU session was free; the scoring code picks the device)
+    JOBS[_name] = _job(f"pedigree-{_name}", [["-m", "experiments.e5_behaviour", "text_encoder", "h16c"]], gpu=True,
                        sources=_te_teach + [f"h16c-text_encoder-s{x}-{k}" for x in _seeds for k in "di"],
                        env={"PEDIGREE_TEACHERS": JOBS["e5-text_encoder"]["env"]["PEDIGREE_TEACHERS"],
                             "PEDIGREE_STUDENTS": "merge:students", "PEDIGREE_EXPERIMENT": _exp,
@@ -670,7 +671,7 @@ for _s in range(100, 111):
     GPU_HOURS[f"h16d-vision_transformer-s{_s}"] = 2.4   # measured: s100 took 5,352 + 3,280 s
 for _name, _seeds, _exp in (("e5e-h16d-dev", range(100, 103), "E5e-h16d-dev"), ("e5e-h16d", range(100, 111), "E5e-h16d")):
     JOBS[_name] = _job(f"pedigree-{_name}", [["-m", "experiments.e5_behaviour", "vision_transformer", "h16d"]],
-                       gpu=False, sources=list(JOBS["distill-vision_transformer"]["sources"])
+                       gpu=True, sources=list(JOBS["distill-vision_transformer"]["sources"])
                        + [f"h16d-vision_transformer-s{x}" for x in _seeds],
                        env={"PEDIGREE_TEACHERS": "merge:derivatives", "PEDIGREE_STUDENTS": "merge:students",
                             "PEDIGREE_EXPERIMENT": _exp, "PEDIGREE_E5_SEEDS": json.dumps({"h16d": list(_seeds)})})
