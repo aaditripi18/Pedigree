@@ -1,0 +1,31 @@
+[{"stream_name":"stdout","time":95.517730545,"data":"code 2a59903\n"}
+,{"stream_name":"stdout","time":150.098894796,"data":"preflight ok: torch 2.11.0+cu130 cuda True transformers 5.22.1 peft 0.21.2\n"}
+,{"stream_name":"stdout","time":178.788201539,"data":"PEDIGREE_TEACHERS = /tmp/merged-derivatives\n"}
+,{"stream_name":"stdout","time":197.960960132,"data":"PEDIGREE_STUDENTS = /tmp/merged-students\n"}
+,{"stream_name":"stdout","time":197.961000036,"data":"PEDIGREE_EXPERIMENT = E5e-h16d-dev\n"}
+,{"stream_name":"stdout","time":197.961021889,"data":"PEDIGREE_E5_SEEDS = {\"h16d\": [100, 101, 102]}\n"}
+,{"stream_name":"stderr","time":203.451613559,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":203.493271436,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":220.839617561,"data":"/kaggle/working/Pedigree/experiments/e5_behaviour.py:81: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":220.839663743,"data":"  xs = [(torch.from_numpy(np.asarray(Image.open(io.BytesIO(b[\"bytes\"])).convert(\"RGB\").resize((size, size))))\n"}
+,{"stream_name":"stderr","time":222.638561947,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":236.901172035,"data":"  distill_s100                                  agree 0.713  js 0.2393  cka 0.631  err_agree 0.455  dark_js 0.2633\n"}
+,{"stream_name":"stderr","time":237.044471612,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":247.611071889,"data":"  indep_s100                                    agree 0.708  js 0.2451  cka 0.591  err_agree 0.333  dark_js 0.3338\n"}
+,{"stream_name":"stderr","time":247.733752336,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":258.189999355,"data":"  distill_s101                                  agree 0.707  js 0.2481  cka 0.638  err_agree 0.455  dark_js 0.2668\n"}
+,{"stream_name":"stderr","time":258.300726461,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":268.871432367,"data":"  indep_s101                                    agree 0.699  js 0.2520  cka 0.584  err_agree 0.333  dark_js 0.3305\n"}
+,{"stream_name":"stderr","time":268.993474516,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":280.389555322,"data":"  distill_s102                                  agree 0.701  js 0.2524  cka 0.627  err_agree 0.515  dark_js 0.2716\n"}
+,{"stream_name":"stderr","time":280.51524665,"data":"[transformers] You passed `num_labels=10` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stdout","time":291.550560802,"data":"  indep_s102                                    agree 0.710  js 0.2437  cka 0.591  err_agree 0.545  dark_js 0.3331\n"}
+,{"stream_name":"stdout","time":294.630076781,"data":"exit 0 -m experiments.e5_behaviour vision_transformer h16d\n"}
+,{"stream_name":"stdout","time":294.687490749,"data":"6 new ledger lines; 0 failed commands\n"}
+,{"stream_name":"stderr","time":296.793187818,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":296.793218535,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":297.030729261,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":297.030759986,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":297.80168047,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":298.785401983,"data":"[NbConvertApp] Writing 292586 bytes to __results__.html\n"}
+]
